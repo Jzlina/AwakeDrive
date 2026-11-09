@@ -1,0 +1,20 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+
+# Local environment variables and secrets
+.env
+
+# Dataset files and private recordings
+data/raw/
+*.mp4
+*.avi
+
+# Operating system files
+.DS_Store
+Thumbs.db
