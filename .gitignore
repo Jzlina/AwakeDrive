@@ -1,6 +1,7 @@
 
 # Python virtual environment
 .venv/
+.venv-32bit-backup/
 venv/
 
 # Python temporary files
@@ -18,3 +19,6 @@ data/raw/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local test files
+frame_inspect.py
