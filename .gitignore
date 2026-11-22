@@ -22,3 +22,5 @@ Thumbs.db
 
 # Local test files
 frame_inspect.py
+mediapipe_test.py
+landmark_test.py
