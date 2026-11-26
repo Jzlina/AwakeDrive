@@ -2,6 +2,7 @@ import cv2
 import mediapipe as mp
 import numpy as np
 import time
+import winsound
 from pathlib import Path
 
 #Load mediapipe face landmarker model
@@ -10,8 +11,10 @@ facelandmarker = mp.tasks.vision.FaceLandmarker
 facelandmarkeroptions = mp.tasks.vision.FaceLandmarkerOptions
 runningmode = mp.tasks.vision.RunningMode
 
-#path to the model file
+#paths
 model_path = Path(__file__).parent / "models" / "face_landmarker.task"
+alarm_path = Path(__file__).parent / "warning sound" / "warningsound.wav"
+
 
 base_options = baseoptions(
     model_asset_path=str(model_path)
@@ -49,6 +52,27 @@ def calculate_ear(landmarks, eye_indices, width, height):
 
     return ear
 
+alarm_playing = False
+#Start the alarm
+def start_alarm():
+    global alarm_playing
+    if not alarm_playing and alarm_path.exists():
+        winsound.PlaySound(
+            str(alarm_path),
+            winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP
+        )
+        alarm_playing = True
+
+#Stop alarm
+def stop_alarm():
+    global alarm_playing
+    if alarm_playing:
+        winsound.PlaySound(
+            None,
+            0
+        )
+        alarm_playing=False
+
 
 #Detect facial landmarks and calculate EAR
 
@@ -67,6 +91,9 @@ camera = cv2.VideoCapture(0)
 if not camera.isOpened():
     print("Error: Could not open camera.")
     exit()
+
+if not alarm_path.exists():
+    print("Warning: Alarm sound file not found:", alarm_path)
 
 start_time = time.perf_counter()
 last_timestamp_ms = -1
@@ -129,11 +156,13 @@ try:
                     if closed_duration >= time_closure_limit:
                         status = "WARNING: PROLONGED EYE CLOSURE"
                         color = (0, 0, 255)
+                        start_alarm()
 
                 else:
                     closed_start_time = None
                     status = "Eyes Opened"
                     color = (0, 255, 0)
+                    stop_alarm()
 
                 # Display EAR
                 cv2.putText(
@@ -173,6 +202,7 @@ try:
 
             else:
                 closed_start_time = None
+                stop_alarm()
 
                 cv2.putText(
                     frame,
