@@ -135,7 +135,7 @@ try:
             )
 
             if result.face_landmarks:
-
+                
                 landmarks = result.face_landmarks[0]
 
                 # Calculate EAR for both eyes
@@ -202,8 +202,8 @@ try:
 
             else:
                 closed_start_time = None
-                stop_alarm()
-
+                
+                start_alarm()
                 cv2.putText(
                     frame,
                     "No face detected",
